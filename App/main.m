@@ -166,7 +166,7 @@ extern UIViewController *TMCStorageBackup258Regression(void);
 @end
 @implementation TMCLocalFolders
 - (void)viewDidLoad{
- [super viewDidLoad];self.title=[self.directory isEqual:self.boundary]?@"Dylix Directory":self.directory.lastPathComponent;
+ [super viewDidLoad];self.title=[self.directory isEqual:self.boundary]?@"Zenith Studio Directory":self.directory.lastPathComponent;
  self.navigationItem.rightBarButtonItem=[[UIBarButtonItem alloc] initWithTitle:@"فتح" style:UIBarButtonItemStyleDone target:self action:@selector(choose)];self.navigationItem.rightBarButtonItem.accessibilityLabel=@"المشاريع الجارية المفتوحة";
  self.navigationItem.rightBarButtonItem.enabled=![self.directory isEqual:self.boundary];
  if([self.directory isEqual:self.boundary])self.navigationItem.leftBarButtonItem=[[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel target:self action:@selector(cancel)];
@@ -174,7 +174,7 @@ extern UIViewController *TMCStorageBackup258Regression(void);
  NSArray *urls=[NSFileManager.defaultManager contentsOfDirectoryAtURL:[NSURL fileURLWithPath:self.directory] includingPropertiesForKeys:@[NSURLIsDirectoryKey,NSURLIsSymbolicLinkKey] options:NSDirectoryEnumerationSkipsHiddenFiles error:&error];
  for(NSURL *url in urls){NSDictionary *v=[url resourceValuesForKeys:@[NSURLIsDirectoryKey,NSURLIsSymbolicLinkKey] error:nil];NSString *name=url.lastPathComponent;if([v[NSURLIsSymbolicLinkKey] boolValue]||[name hasPrefix:@"Build-"]||[name hasPrefix:@"Snapshot-"])continue;[items addObject:@{@"name":name,@"directory":v[NSURLIsDirectoryKey]?:@NO}];}
  [items sortUsingComparator:^NSComparisonResult(NSDictionary *a,NSDictionary *b){if([a[@"directory"] boolValue]!=[b[@"directory"] boolValue])return [a[@"directory"] boolValue]?NSOrderedAscending:NSOrderedDescending;return [a[@"name"] localizedStandardCompare:b[@"name"]];}];self.entries=items;
- if(error||!items.count){UILabel *empty=[UILabel new];empty.text=error.localizedDescription?:@"هذا الملف فارغ. يرجى نسخ المشروع إلى Dylix أولاً في نظام File App.";empty.numberOfLines=0;empty.textAlignment=NSTextAlignmentCenter;empty.textColor=UIColor.secondaryLabelColor;self.tableView.backgroundView=empty;}
+ if(error||!items.count){UILabel *empty=[UILabel new];empty.text=error.localizedDescription?:@"هذا الملف فارغ. يرجى نسخ المشروع إلى Zenith Studio أولاً في نظام File App.";empty.numberOfLines=0;empty.textAlignment=NSTextAlignmentCenter;empty.textColor=UIColor.secondaryLabelColor;self.tableView.backgroundView=empty;}
 }
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section{return @"أدخل ملف المشروع ونقر \"افتح\" في الزاوية اليمنى";}
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{return self.entries.count;}
@@ -234,7 +234,7 @@ extern UIViewController *TMCStorageBackup258Regression(void);
         NSDate *date = [NSFileManager.defaultManager attributesOfItemAtPath:path error:nil][NSFileModificationDate];
         if (date && [date compare:latest] == NSOrderedDescending) { latest = date; self.lastBuild = path; }
     }
-    self.console.text = @"Dylix Technical authentication version \n \n Import multiple الشفرة المصدرية project folders or read on the run-on build-in Objective-C sample. \n \n: Arm64 iOS 15+ Z Rootless. deb \n جميع خطوات البناء المنفذة في إطار عملية تطبيق.";
+    self.console.text = @"Zenith Studio Technical authentication version \n \n Import multiple الشفرة المصدرية project folders or read on the run-on build-in Objective-C sample. \n \n: Arm64 iOS 15+ Z Rootless. deb \n جميع خطوات البناء المنفذة في إطار عملية تطبيق.";
     NSString *savedSource = [NSUserDefaults.standardUserDefaults stringForKey:@"ImportedSourceRelativePath"];
     if (savedSource) {
         NSString *documents = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
@@ -900,7 +900,7 @@ extern UIViewController *TMCStorageBackup258Regression(void);
 @implementation AppDelegate
 - (void)openBuildQueueFromNotification:(NSNotification *)note{UIViewController *root=self.window.rootViewController;if(root.presentedViewController)return;if([root isKindOfClass:UITabBarController.class])root=[(UITabBarController *)root selectedViewController];if([root isKindOfClass:UINavigationController.class])[(UINavigationController *)root pushViewController:TFAIBuildQueueController() animated:YES];}
 - (void)openAIFromNotification:(NSNotification *)note{TMCOpenAIConversation(self.window.rootViewController,note.userInfo[@"sessionID"],note.userInfo[@"projectID"]);}
-- (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {if(self.restoringData){self.pendingRestoreURL=url;return YES;}if(url.isFileURL){TFIncomingReceive(self.window.rootViewController,url);return YES;}if(([url.scheme isEqual:@"tweakforge"]||[url.scheme isEqual:@"dylix"])&&[url.host isEqual:@"ai"]){TMCOpenAIConversation(self.window.rootViewController,nil,nil);return YES;}if(([url.scheme isEqual:@"tweakforge"]||[url.scheme isEqual:@"dylix"])&&[url.host isEqual:@"incoming"]){TFIncomingDrain(self.window.rootViewController);return YES;}return NO;}
+- (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {if(self.restoringData){self.pendingRestoreURL=url;return YES;}if(url.isFileURL){TFIncomingReceive(self.window.rootViewController,url);return YES;}if(([url.scheme isEqual:@"zenithstudio"]||[url.scheme isEqual:@"zenithstudio"]||[url.scheme isEqual:@"dylix"]||[url.scheme isEqual:@"tweakforge"])&&[url.host isEqual:@"ai"]){TMCOpenAIConversation(self.window.rootViewController,nil,nil);return YES;}if(([url.scheme isEqual:@"zenithstudio"]||[url.scheme isEqual:@"zenithstudio"]||[url.scheme isEqual:@"dylix"]||[url.scheme isEqual:@"tweakforge"])&&[url.host isEqual:@"incoming"]){TFIncomingDrain(self.window.rootViewController);return YES;}return NO;}
 - (void)applicationDidBecomeActive:(UIApplication *)application {if(!self.restoringData)TFIncomingDrain(self.window.rootViewController);}
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)options {
     // BGTask handlers must be registered before this method returns, before scene connection.

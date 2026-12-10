@@ -1,0 +1,40 @@
+workflows:
+  zenith-studio-unsigned:
+    name: Zenith Studio unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      xcode: latest
+      vars:
+        TOOLCHAINS: com.apple.dt.toolchain.XcodeDefault
+    scripts:
+      - name: Install build tools
+        script: |
+          set -euo pipefail
+          brew install cmake meson ninja llvm
+          if ! command -v rustup >/dev/null 2>&1; then curl https://sh.rustup.rs -sSf | sh -s -- -y --default-toolchain stable; fi
+          export PATH="$HOME/.cargo/bin:$PATH"
+          rustup default stable
+          rustup target add aarch64-apple-ios x86_64-apple-ios
+          python3 --version; cmake --version; cargo --version; xcodebuild -version
+      - name: Fetch vendored toolchain
+        script: |
+          set -euo pipefail
+          export PATH="$HOME/.cargo/bin:$PATH"
+          python3 scripts/fetch_toolchain.py
+      - name: Build unsigned Zenith-Studio.ipa
+        script: |
+          set -euo pipefail
+          export PATH="$HOME/.cargo/bin:$PATH"
+          python3 scripts/build.py --bundle-id com.zenith.studio
+          IPA=$(find build -name "Zenith-Studio-*.ipa" -type f | head -n 1)
+          test -n "$IPA"
+          cp "$IPA" Zenith-Studio.ipa
+          ls -l Zenith-Studio.ipa
+      - name: Verify bundle IDs and no symlinks
+        script: |
+          set -euo pipefail
+          python3 -c "import zipfile,plistlib,sys; z=zipfile.ZipFile(\"Zenith-Studio.ipa\"); sym=[i.filename for i in z.infolist() if (i.external_attr>>16)&0o170000==0o120000]; print(\"symlinks:\",sym); assert not sym; infos=[n for n in z.namelist() if n.endswith(\"Info.plist\") and (\".app/Info.plist\" in n or \".appex/Info.plist\" in n)]; print(infos); ids={n:plistlib.loads(z.read(n)).get(\"CFBundleIdentifier\") for n in infos}; print(ids); assert \"com.zenith.studio\" in ids.values(); assert all((v or \"\").startswith(\"com.zenith.studio\") for v in ids.values())"
+          shasum -a 256 Zenith-Studio.ipa; stat -f "%z bytes" Zenith-Studio.ipa
+    artifacts:
+      - Zenith-Studio.ipa

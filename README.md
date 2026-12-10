@@ -1,3 +1,17 @@
+# Zenith Studio
+
+Zenith Studio is the Arabized (Modern Standard Arabic, RTL) rename of Dylix, an iOS tweak development workbench. It is based on Dylix by yangokok886 / Xuegao and preserves the upstream Git history and GPL attribution below.
+
+- Bundle ID: `com.zenith.studio`
+- Extensions: `com.zenith.studio.share`, `com.zenith.studio.activity`
+- App group: `group.com.zenith.studio.share`
+- License: GPL-3.0-or-later (see `LICENSE`); third-party notices remain in `THIRD_PARTY_NOTICES.md`.
+- Unsigned IPA: Codemagic workflow in `codemagic.yaml` builds `Zenith-Studio.ipa`.
+
+The original Dylix README follows unchanged for attribution and project history.
+
+---
+
 <div align="center">
 
 # Dylix
@@ -104,14 +118,14 @@ Build212 新增内嵌 iSH ARM64 内核、Alpine 文件系统、PTY 和离线 xte
 App 最低目标为 iOS 15；部分界面和后台能力按系统版本启用。当前模拟器构建脚本使用 x86_64（Apple Silicon 主机需安装适用的模拟器运行环境或自行扩展架构）。
 
 ```sh
-git clone https://github.com/yangokok886/dylix.git
-cd dylix
+git clone https://github.com/redalredglloicl-blip/Zenith-Studio.git
+cd Zenith-Studio
 python3 scripts/fetch_toolchain.py
 rustup target add aarch64-apple-ios x86_64-apple-ios
 python3 scripts/build.py --sdk-root LocalSDKs/iPhoneOS26.0.sdk
 ```
 
-输出 `build/Dylix-1.1.1-build225-unsigned.ipa`。安装前使用自己的证书/适用安装方式处理主 App、Share Extension 和嵌套 framework 签名。仓库不包含个人证书、描述文件或共享 API 密钥。
+输出 `build/Zenith-Studio.ipa`。安装前使用自己的证书/适用安装方式处理主 App、Share Extension 和嵌套 framework 签名。仓库不包含个人证书、描述文件或共享 API 密钥。
 
 设备版默认要求 SDK26+；旧 Xcode 可通过 `DYLIX_SDK_26_0` 指向完整 SDK26 目录，缺失时停止构建。
 

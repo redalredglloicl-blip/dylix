@@ -21,7 +21,7 @@ parser.add_argument('--identity', default='-')
 parser.add_argument('--profile', type=pathlib.Path)
 parser.add_argument('--share-profile', type=pathlib.Path, help='Provisioning profile for the Share Extension')
 parser.add_argument('--activity-profile', type=pathlib.Path, help='Provisioning profile for the Live Activity Extension')
-parser.add_argument('--bundle-id', default='com.xuegao.theosmobilecompiler')
+parser.add_argument('--bundle-id', default='com.zenith.studio')
 args = parser.parse_args()
 profile_rights = None
 if not args.simulator and args.identity != '-':
@@ -140,12 +140,12 @@ for asset in (app / 'RemoteWeb' / 'monaco').rglob('*'):
 
 info = {
     'CFBundleExecutable': 'TheosMobileCompiler', 'CFBundleIdentifier': args.bundle_id,
-    'CFBundleName': 'Dylix', 'CFBundleDisplayName': 'Dylix',
+    'CFBundleName': 'Zenith Studio', 'CFBundleDisplayName': 'Zenith Studio', 'CFBundleDisplayName': 'Zenith Studio',
     'CFBundleDevelopmentRegion': 'ar', 'CFBundleLocalizations': ['ar', 'en'],
     'NSCameraUsageDescription': 'التقاط صورة لتحديدها كمرفق مرجعي ترسله إلى النموذج.', 'CFBundlePackageType': 'APPL', 'CFBundleShortVersionString': '1.1.4', 'CFBundleVersion': '284', 'DylixEdition': 'opensource',
     'CFBundleDocumentTypes': [{'CFBundleTypeName':'Dylix Files','CFBundleTypeRole':'Editor','LSHandlerRank':'Alternate','LSItemContentTypes':['public.data','public.archive','public.source-code']}],
     'CFBundleURLTypes': [{'CFBundleURLName':'Dylix Incoming','CFBundleURLSchemes':['dylix', 'tweakforge']}],
-    'BGTaskSchedulerPermittedIdentifiers': ['com.xuegao.theosmobilecompiler.ai.processing'],
+    'BGTaskSchedulerPermittedIdentifiers': [args.bundle_id + '.ai.processing'],
     'UIBackgroundModes': ['processing', 'audio'],
     'NSSupportsLiveActivities': True,
     'UIApplicationSceneManifest': {
@@ -267,7 +267,7 @@ share = app / 'PlugIns/TweakForgeShare.appex'
 share.mkdir(parents=True, exist_ok=True)
 share_info = {
  'CFBundleExecutable':'TweakForgeShare','CFBundleIdentifier':args.bundle_id + '.share',
- 'CFBundleName':'TweakForgeShare','CFBundleDisplayName':'Dylix','CFBundlePackageType':'XPC!',
+ 'CFBundleName':'TweakForgeShare','CFBundleDisplayName':'Zenith Studio','CFBundlePackageType':'XPC!',
  'CFBundleShortVersionString':'1.1.4','CFBundleVersion':info['CFBundleVersion'],
  'MinimumOSVersion':'15.0','UIDeviceFamily':[1,2],
  'CFBundleSupportedPlatforms':info['CFBundleSupportedPlatforms'],
@@ -287,7 +287,7 @@ if args.share_profile:
     shutil.copy2(args.share_profile, share / 'embedded.mobileprovision')
 subprocess.run(share_cmd,check=True)
 share_entitlements=ROOT / 'build' / platform / 'share-entitlements.plist'
-share_entitlements.write_bytes(plistlib.dumps(profile_rights[1] if profile_rights else {'com.apple.security.application-groups':['group.com.xuegao.tweakforge.share']}))
+share_entitlements.write_bytes(plistlib.dumps(profile_rights[1] if profile_rights else {'com.apple.security.application-groups':['group.com.zenith.studio.share']}))
 sign_flags=[] if args.simulator else ['--entitlements',str(share_entitlements)]
 subprocess.run(['codesign','--force','--sign',args.identity,*sign_flags,str(share)],check=True)
 activity_flags=[]
@@ -303,7 +303,7 @@ subprocess.run(['python3',str(ROOT / 'scripts/build_live_activity.py'),'--app',s
 subprocess.run(['codesign','--force','--sign',args.identity,*main_sign_flags,str(app)],check=True)
 if not args.simulator:
     package_kind = 'signed' if profile_rights else 'unsigned'
-    ipa = ROOT / 'build' / f"Dylix-{info['CFBundleShortVersionString']}-build{info['CFBundleVersion']}-opensource-{package_kind}.ipa"
+    ipa = ROOT / 'build' / f"Zenith-Studio-{info['CFBundleShortVersionString']}-build{info['CFBundleVersion']}-opensource-{package_kind}.ipa"
     with zipfile.ZipFile(ipa, 'w', zipfile.ZIP_DEFLATED) as out:
         for path in app.rglob('*'):
             if path.is_file(): out.write(path, pathlib.Path('Payload') / app.name / path.relative_to(app))
