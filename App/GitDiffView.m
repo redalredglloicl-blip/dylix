@@ -61,7 +61,7 @@ static NSString *DisplayPatchHeader(NSString *line) {
 }
 - (void)apply { if(self.primary)self.primary(self); }
 - (void)webView:(WKWebView *)web didFinishNavigation:(WKNavigation *)navigation {
-    NSString *raw=self.content?:@""; NSRange start=[raw rangeOfString:@"diff --git " options:NSAnchoredSearch];
+    NSString *raw=self.content?:@""; NSRange start=[raw rangeOfString:@"د." options:NSAnchoredSearch];
     if(start.location==NSNotFound) { NSRange marker=[raw rangeOfString:@"\ndiff --git "]; if(marker.location!=NSNotFound)start=NSMakeRange(marker.location+1,marker.length-1); }
     NSString *note=start.location!=NSNotFound?[raw substringToIndex:start.location]:raw;
     NSString *patch=start.location!=NSNotFound?[raw substringFromIndex:start.location]:@"";
@@ -71,7 +71,7 @@ static NSString *DisplayPatchHeader(NSString *line) {
         if([line hasPrefix:@"@@ "])inHunk=YES;
         [lines addObject:inHunk?line:DisplayPatchHeader(line)];
     }
-    NSMutableDictionary *payload=[@{@"patch":[lines componentsJoinedByString:@"\n"],@"note":note,@"title":self.title?:@"差异审阅",@"compact":@(self.compact),@"dark":@(self.traitCollection.userInterfaceStyle==UIUserInterfaceStyleDark)} mutableCopy];
+    NSMutableDictionary *payload=[@{@"patch":[lines componentsJoinedByString:@"\n"],@"note":note,@"title":self.title?:@"استعراض الفروق",@"compact":@(self.compact),@"dark":@(self.traitCollection.userInterfaceStyle==UIUserInterfaceStyleDark)} mutableCopy];
     if(self.conflict)payload[@"conflict"]=self.conflict;
     NSData *data=[NSJSONSerialization dataWithJSONObject:payload options:0 error:nil];
     NSString *json=[[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
@@ -92,7 +92,7 @@ static NSString *DisplayPatchHeader(NSString *line) {
         }
 #endif
 
-        if(error){UILabel *label=[UILabel new];label.text=@"差异预览加载失败，请返回后重试。";label.font=[UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];label.numberOfLines=0;label.frame=CGRectInset(self.view.bounds,24,80);[self.view addSubview:label];}
+        if(error){UILabel *label=[UILabel new];label.text=@"وفشلت حمولة ما قبل المقابلة، يرجى المحاولة مرة أخرى بعد رجوع.";label.font=[UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];label.numberOfLines=0;label.frame=CGRectInset(self.view.bounds,24,80);[self.view addSubview:label];}
     }];
 }
 - (void)traitCollectionDidChange:(UITraitCollection *)previous {

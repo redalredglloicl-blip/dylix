@@ -7,15 +7,15 @@ static NSError *SDKError(NSString *message){return [NSError errorWithDomain:@"Tw
 NSDictionary *TMCSDKBuildSettings(NSDictionary *config,NSUserDefaults *defaults,NSError **error){
  id sdk=config[@"sdkVersion"]?:[defaults objectForKey:@"StudioSDKVersion"]?:@"16.4";
  id minimum=config[@"deploymentTarget"]?:[defaults objectForKey:@"StudioDeploymentTarget"]?:@"15.0";
- if(![sdk isKindOfClass:NSString.class]||![@[@"16.4",@"26.0"] containsObject:sdk]){if(error)*error=SDKError(@"SDK 请选择 iOS 16.4 或 26.0");return nil;}
+ if(![sdk isKindOfClass:NSString.class]||![@[@"16.4",@"26.0"] containsObject:sdk]){if(error)*error=SDKError(@"SDK يرجى الاختيار iOS 16.4 أو 26.0");return nil;}
  NSRegularExpression *versionPattern=[NSRegularExpression regularExpressionWithPattern:@"^[0-9]{1,2}\\.[0-9]{1,2}(?:\\.[0-9]{1,2})?$" options:0 error:nil];
- if(![minimum isKindOfClass:NSString.class]||![versionPattern firstMatchInString:minimum options:0 range:NSMakeRange(0,[minimum length])]){if(error)*error=SDKError(@"最低系统版本格式如 15.0、16.4 或 26.0");return nil;}
- if([minimum compare:@"15.0" options:NSNumericSearch]==NSOrderedAscending||[minimum compare:sdk options:NSNumericSearch]==NSOrderedDescending){if(error)*error=SDKError([NSString stringWithFormat:@"最低系统版本应在 15.0 到 %@ 之间；这是当前内嵌工具链支持范围。",sdk]);return nil;}
+ if(![minimum isKindOfClass:NSString.class]||![versionPattern firstMatchInString:minimum options:0 range:NSMakeRange(0,[minimum length])]){if(error)*error=SDKError(@"صيغة الحد الأدنى للنظام، 16.4 أو 26.0");return nil;}
+ if([minimum compare:@"15.0" options:NSNumericSearch]==NSOrderedAscending||[minimum compare:sdk options:NSNumericSearch]==NSOrderedDescending){if(error)*error=SDKError([NSString stringWithFormat:@"الحد الأدنى للنظام version should be between 15.0 and %@؛ وهذا هو النطاق الحالي لدعم سلسلة الأدوات المدمجة..",sdk]);return nil;}
  return @{@"sdkVersion":sdk,@"deploymentTarget":minimum};
 }
 NSString *TMCPrepareSDK(NSBundle *bundle,NSString *cacheRoot,NSError **error){return TMCPrepareSelectedSDK(bundle,cacheRoot,@"16.4",error);}
 NSString *TMCPrepareSelectedSDK(NSBundle *bundle, NSString *cacheRoot, NSString *version,NSError **error) {
-    if(![@[@"16.4",@"26.0"] containsObject:version]){if(error)*error=SDKError(@"内置 SDK 版本不受支持");return nil;}
+    if(![@[@"16.4",@"26.0"] containsObject:version]){if(error)*error=SDKError(@"النسخة الداخلية من SDK");return nil;}
     @synchronized(NSBundle.class) {
         NSFileManager *fm=NSFileManager.defaultManager;
         NSString *stem=[version isEqual:@"16.4"]?@"SDK":@"SDK26";
@@ -24,7 +24,7 @@ NSString *TMCPrepareSelectedSDK(NSBundle *bundle, NSString *cacheRoot, NSString 
         NSDictionary *manifest=[NSDictionary dictionaryWithContentsOfFile:[bundle.bundlePath stringByAppendingPathComponent:[stem stringByAppendingString:@"Resource.plist"]]];
         NSString *digest=manifest[@"sha256"];
         if(![digest isKindOfClass:NSString.class]||digest.length!=64||[digest rangeOfCharacterFromSet:[NSCharacterSet characterSetWithCharactersInString:@"0123456789abcdef"].invertedSet].location!=NSNotFound) {
-            if(error)*error=[NSError errorWithDomain:@"TweakForgeSDK" code:1 userInfo:@{NSLocalizedDescriptionKey:@"内置 SDK 清单损坏，请重新安装软件。"}];
+            if(error)*error=[NSError errorWithDomain:@"TweakForgeSDK" code:1 userInfo:@{NSLocalizedDescriptionKey:@"قائمة (زكس كيز) الداخلية فاسدة، من فضلك أعيد تركيب البرمجيات."}];
             return nil;
         }
         NSString *root=[cacheRoot stringByAppendingPathComponent:@"TweakForgeSDK"];
@@ -43,10 +43,10 @@ NSString *TMCPrepareSelectedSDK(NSBundle *bundle, NSString *cacheRoot, NSString 
         if(optional){
             archive=[DXResourceStore verifiedPath:@"sdk26" error:nil];
             if(!archive){
-                if(NSThread.isMainThread){if(error)*error=SDKError(@"请先从“安装工具”下载 iOS 26.0 SDK。");return nil;}
+                if(NSThread.isMainThread){if(error)*error=SDKError(@"يرجى تحميل iOS 26.0 SDK أولا من طراز Installation Tool.");return nil;}
                 dispatch_semaphore_t ready=dispatch_semaphore_create(0);__block NSString *downloaded=nil;__block NSError *failure=nil;
                 [DXResourceStore.shared fetch:@"sdk26" completion:^(NSString *path,NSError *e){downloaded=path;failure=e;dispatch_semaphore_signal(ready);}];
-                if(dispatch_semaphore_wait(ready,dispatch_time(DISPATCH_TIME_NOW,1810*NSEC_PER_SEC))!=0){if(error)*error=SDKError(@"SDK 下载等待超时；请在安装工具页查看状态后重试构建。");return nil;}
+                if(dispatch_semaphore_wait(ready,dispatch_time(DISPATCH_TIME_NOW,1810*NSEC_PER_SEC))!=0){if(error)*error=SDKError(@"SDK؛ يرجى محاولة البناء مرة أخرى بعد تركيب صفحة الأدوات لرؤية الوضع.");return nil;}
                 if(!downloaded){if(error)*error=failure;return nil;}archive=downloaded;
             }
         }
@@ -55,7 +55,7 @@ NSString *TMCPrepareSelectedSDK(NSBundle *bundle, NSString *cacheRoot, NSString 
         unsigned char hash[CC_SHA256_DIGEST_LENGTH];CC_SHA256(data.bytes,(CC_LONG)data.length,hash);
         NSMutableString *actual=[NSMutableString new];for(NSUInteger i=0;i<sizeof(hash);i++)[actual appendFormat:@"%02x",hash[i]];
         if(![actual isEqual:digest]) {
-            if(error)*error=[NSError errorWithDomain:@"TweakForgeSDK" code:2 userInfo:@{NSLocalizedDescriptionKey:@"内置 SDK 校验失败，请重新安装软件。"}];
+            if(error)*error=[NSError errorWithDomain:@"TweakForgeSDK" code:2 userInfo:@{NSLocalizedDescriptionKey:@"فشل التحقق الداخلي من SDK. إعادة تركيب البرمجيات."}];
             return nil;
         }
         if(![fm createDirectoryAtPath:root withIntermediateDirectories:YES attributes:nil error:error])return nil;
@@ -63,7 +63,7 @@ NSString *TMCPrepareSelectedSDK(NSBundle *bundle, NSString *cacheRoot, NSString 
         if(!TMCExtractArchive([NSURL fileURLWithPath:archive],[NSURL fileURLWithPath:staging],nil,nil,nil,error)){[fm removeItemAtPath:staging error:nil];return nil;}
         NSDictionary *settings=[NSDictionary dictionaryWithContentsOfFile:[staging stringByAppendingPathComponent:@"SDKSettings.plist"]];
         BOOL ok=[settings[@"Version"] isEqual:version]&&[fm fileExistsAtPath:[staging stringByAppendingPathComponent:@"usr/include/stdio.h"]];
-        if(!ok&&error)*error=[NSError errorWithDomain:@"TweakForgeSDK" code:3 userInfo:@{NSLocalizedDescriptionKey:@"内置 SDK 缺少必要头文件。"}];
+        if(!ok&&error)*error=[NSError errorWithDomain:@"TweakForgeSDK" code:3 userInfo:@{NSLocalizedDescriptionKey:@"داخلي SDK مفقود."}];
         if(ok)ok=[digest writeToFile:[staging stringByAppendingPathComponent:@".complete"] atomically:YES encoding:NSUTF8StringEncoding error:error];
         if(ok){[fm removeItemAtPath:destination error:nil];ok=[fm moveItemAtPath:staging toPath:destination error:error];}
         if(!ok){[fm removeItemAtPath:staging error:nil];return nil;}

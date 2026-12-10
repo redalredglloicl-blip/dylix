@@ -4,7 +4,7 @@
 // Credential names are case/separator independent. Do not match "token" as a
 // substring: inputTokens, tokenUsage and cachedTokens are ordinary usage data.
 static id Clean(id value){
- if([value isKindOfClass:NSString.class])return TFAIContainsSecret(value)?@"[已隐藏疑似凭据]":value;
+ if([value isKindOfClass:NSString.class])return TFAIContainsSecret(value)?@"[الدليل المستحيل]":value;
  if([value isKindOfClass:NSArray.class]){NSMutableArray *out=[NSMutableArray new];for(id item in value)[out addObject:Clean(item)];return out;}
  if([value isKindOfClass:NSDictionary.class]){
   static NSSet *sensitive;static dispatch_once_t once;dispatch_once(&once,^{sensitive=[NSSet setWithArray:@[@"root",@"projectroot",@"secret",@"secrets",@"token",@"accesstoken",@"refreshtoken",@"idtoken",@"apikey",@"xapikey",@"baseurl",@"authorization",@"proxyauthorization",@"cookie",@"setcookie",@"password",@"passwd",@"privatekey",@"clientsecret"]];});

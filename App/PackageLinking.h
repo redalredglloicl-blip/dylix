@@ -31,18 +31,18 @@ static NSArray *TMCPackageLinkArguments(NSArray *original, NSString *scheme, NSS
 
 static BOOL TMCNativeRootHideImage(NSData *data, NSError **error) {
     NSString *(^problem)(void) = ^NSString *{
-        if (data.length < sizeof(struct mach_header_64)) return @"隐根产物不是完整的 Mach-O";
+        if (data.length < sizeof(struct mach_header_64)) return @"الجذور الخفية ليست كاملة";
         struct mach_header_64 h; memcpy(&h, data.bytes, sizeof(h));
-        if (h.magic != MH_MAGIC_64 || h.filetype != MH_DYLIB || h.cputype != CPU_TYPE_ARM64 || h.sizeofcmds > data.length - sizeof(h) || h.ncmds > h.sizeofcmds / 8) return @"隐根产物的 Mach-O 头无效";
+        if (h.magic != MH_MAGIC_64 || h.filetype != MH_DYLIB || h.cputype != CPU_TYPE_ARM64 || h.sizeofcmds > data.length - sizeof(h) || h.ncmds > h.sizeofcmds / 8) return @"رئيس الجذر الخفي";
         NSUInteger offset = sizeof(h), end = offset + h.sizeofcmds;
         BOOL signedImage = NO, nativeID = NO;
         for (NSUInteger i = 0; i < h.ncmds; i++) {
             struct load_command c;
-            if (offset > end || end - offset < sizeof(c)) return @"隐根加载命令被截断";
+            if (offset > end || end - offset < sizeof(c)) return @"لقد أوقفت القيادة الداخلية";
             memcpy(&c, (const char *)data.bytes + offset, sizeof(c));
-            if (c.cmdsize < 8 || c.cmdsize > end - offset) return @"隐根加载命令长度无效";
+            if (c.cmdsize < 8 || c.cmdsize > end - offset) return @"مدة القيادة غير السارية";
             if (c.cmd == LC_CODE_SIGNATURE) {
-                if (c.cmdsize < sizeof(struct linkedit_data_command)) return @"隐根签名记录无效";
+                if (c.cmdsize < sizeof(struct linkedit_data_command)) return @"سجل التوقيع غير الرسمي";
                 struct linkedit_data_command sig; memcpy(&sig, (const char *)data.bytes + offset, sizeof(sig));
                 signedImage = sig.datasize >= 12 && sig.dataoff >= end && sig.dataoff <= data.length && sig.datasize <= data.length - sig.dataoff;
             }
@@ -50,23 +50,23 @@ static BOOL TMCNativeRootHideImage(NSData *data, NSError **error) {
             if (dylib || c.cmd == LC_RPATH) {
                 uint32_t start = 0;
                 NSUInteger minimum = dylib ? sizeof(struct dylib_command) : sizeof(struct rpath_command);
-                if (c.cmdsize < minimum) return @"隐根加载路径记录无效";
+                if (c.cmdsize < minimum) return @"طريق التحميل الجذري الخفي غير صحيح";
                 memcpy(&start, (const char *)data.bytes + offset + 8, sizeof(start));
-                if (start < minimum || start >= c.cmdsize) return @"隐根加载路径偏移无效";
+                if (start < minimum || start >= c.cmdsize) return @"Invalid compensate of hidden load path";
                 const char *p = (const char *)data.bytes + offset + start;
                 const char *nul = memchr(p, 0, c.cmdsize - start);
-                if (!nul) return @"隐根加载路径未终止";
+                if (!nul) return @"مسار الحمولة المخفي لم يُنهي";
                 NSString *path = [[NSString alloc] initWithBytes:p length:(NSUInteger)(nul-p) encoding:NSUTF8StringEncoding];
-                if (!path) return @"隐根加载路径不是 UTF-8";
-                if ([path containsString:@"/var/jb/"] || [path isEqual:@"/var/jb"]) return @"隐根产物仍引用 /var/jb，请使用隐根版本的第三方库";
-                if ([path isEqual:@"@rpath/CydiaSubstrate.framework/CydiaSubstrate"] || [path isEqual:@"/Library/Frameworks/CydiaSubstrate.framework/CydiaSubstrate"] || [path isEqual:@"/usr/lib/libsubstrate.dylib"]) return @"隐根 Substrate 链接路径未适配";
+                if (!path) return @"مسار التحميل الجذري الخفي ليس UTF-8";
+                if ([path containsString:@"/var/jb/"] || [path isEqual:@"/var/jb"]) return @"المنتج الجذري الخفي لا يزال مقتبساً من / var/jb، يرجى استخدام النسخة الأصلية الخفية كمكتبة طرف ثالث";
+                if ([path isEqual:@"@rpath/CydiaSubstrate.framework/CydiaSubstrate"] || [path isEqual:@"/Library/Frameworks/CydiaSubstrate.framework/CydiaSubstrate"] || [path isEqual:@"/usr/lib/libsubstrate.dylib"]) return @"طريق الوصلة الخفية في جنوب الولاية ليس مناسباً";
                 if (c.cmd == LC_ID_DYLIB) nativeID = [path hasPrefix:@"@loader_path/.jbroot/"];
             }
             offset += c.cmdsize;
         }
-        if (offset != end) return @"隐根加载命令数量不一致";
-        if (!nativeID) return @"隐根 install_name 未适配";
-        if (!signedImage) return @"隐根产物缺少 ad-hoc 签名";
+        if (offset != end) return @"عدد غير متسق من أوامر الشحن الخفية";
+        if (!nativeID) return @"الاسم غير مناسب";
+        if (!signedImage) return @"المنتج الجذري الخفي يفتقر إلى التوقيعات الإعلانية";
         return nil;
     };
     NSString *message = problem();

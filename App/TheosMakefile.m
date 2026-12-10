@@ -59,14 +59,14 @@ static NSArray *Arguments(NSString *s){
     NSRange space=[expression rangeOfCharacterFromSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
     if(space.location==NSNotFound){NSString *name=[self expand:expression depth:depth+1];return name?[self variable:name depth:depth+1]:nil;}
     NSString *function=[expression substringToIndex:space.location];NSArray *raw=Arguments([expression substringFromIndex:space.location+1]);
-    if(![@[@"wildcard",@"addprefix",@"addsuffix",@"filter",@"filter-out",@"sort",@"strip",@"patsubst",@"subst"] containsObject:function]){[self note:[NSString stringWithFormat:@"未执行 Make 函数 %@；相关配置请手动补充。",function]];return nil;}
+    if(![@[@"wildcard",@"addprefix",@"addsuffix",@"filter",@"filter-out",@"sort",@"strip",@"patsubst",@"subst"] containsObject:function]){[self note:[NSString stringWithFormat:@"لم تنفذ Make المهمة %@；يرجى تحديث التشكيلة يدويا。",function]];return nil;}
     NSMutableArray *args=[NSMutableArray new];for(NSString *a in raw){NSString *v=[self expand:a depth:depth+1];if(!v)return nil;[args addObject:v];}
     if([function isEqual:@"subst"]){if(args.count!=3)return nil;return [args[2] stringByReplacingOccurrencesOfString:args[0] withString:args[1]];}
     if([function isEqual:@"strip"]&&args.count==1)return [TMCMakeWords(args[0]) componentsJoinedByString:@" "];
     NSMutableArray *out=[NSMutableArray new];
     if([function isEqual:@"wildcard"]&&args.count==1){
         for(NSString *pattern in TMCMakeWords(args[0])){
-            NSString *relative=Relative(pattern);if(!relative){[self note:@"已跳过工程目录以外的 wildcard 路径。"];return nil;}
+            NSString *relative=Relative(pattern);if(!relative){[self note:@"Skipped Outside Project Director wildcard المسار。"];return nil;}
             glob_t found={0};int status=glob([[self.root stringByAppendingPathComponent:relative] fileSystemRepresentation],0,NULL,&found);
             if(status!=0&&status!=GLOB_NOMATCH){globfree(&found);return nil;}
             for(size_t i=0;i<found.gl_pathc;i++){
@@ -122,17 +122,17 @@ static NSArray *Arguments(NSString *s){
     return @{@"known":@(known),@"truth":@(truth)};
 }
 - (void)read:(NSString *)path depth:(NSUInteger)depth {
-    if(depth>16||[self.stack containsObject:path]){self.failure=MakeError(@"Makefile include 循环或层级过深");return;}
+    if(depth>16||[self.stack containsObject:path]){self.failure=MakeError(@"Makefile include الدراجة أو الرتبة");return;}
     NSString *resolved=path.stringByResolvingSymlinksInPath;
-    if(![resolved hasPrefix:[self.root.stringByResolvingSymlinksInPath stringByAppendingString:@"/"]]){self.failure=MakeError(@"Makefile include 超出工程目录");return;}
+    if(![resolved hasPrefix:[self.root.stringByResolvingSymlinksInPath stringByAppendingString:@"/"]]){self.failure=MakeError(@"Makefile include ما بعد دليل المشروع");return;}
     NSString *text=[NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil];
-    if(!text||text.length>1024*1024){self.failure=MakeError(@"Makefile 读取失败或体积超出限制");return;}
+    if(!text||text.length>1024*1024){self.failure=MakeError(@"Makefile الفشل في القراءة أو الحجم الذي يتجاوز الحد الأقصى");return;}
     [self.stack addObject:path];
     text=[[text stringByReplacingOccurrencesOfString:@"\\\r\n" withString:@" "] stringByReplacingOccurrencesOfString:@"\\\n" withString:@" "];
     NSMutableArray<NSMutableDictionary *> *conditions=[NSMutableArray new];BOOL active=YES;BOOL inDefine=NO;
     NSRegularExpression *assignment=[NSRegularExpression regularExpressionWithPattern:@"^(.+?)\\s*([+:?]?=)\\s*(.*)$" options:0 error:nil];
     for(NSString *rawLine in [text componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet]){
-        if(++self.lines>100000){self.failure=MakeError(@"Makefile 行数超出限制");break;}
+        if(++self.lines>100000){self.failure=MakeError(@"Makefile تجاوزت الخطوط الحد الأقصى");break;}
         if([rawLine hasPrefix:@"\t"])continue;
         NSMutableString *line=[NSMutableString new];BOOL escaped=NO;
         for(NSUInteger i=0;i<rawLine.length;i++){unichar c=[rawLine characterAtIndex:i];if(c=='#'&&!escaped)break;[line appendFormat:@"%C",c];escaped=c=='\\'&&!escaped;}
@@ -141,34 +141,34 @@ static NSArray *Arguments(NSString *s){
         NSArray *words=TMCMakeWords(s);NSString *directive=words.firstObject;
         if([@[@"ifeq",@"ifneq",@"ifdef",@"ifndef"] containsObject:directive]){
             NSDictionary *v=[self condition:s];BOOL known=[v[@"known"] boolValue],truth=[v[@"truth"] boolValue];
-            if(!known)[self note:@"含未知条件的 Makefile 分支已跳过，请核对导入配置。"];
+            if(!known)[self note:@"مع ظروف غير معروفة Makefile Skipped, check import formation。"];
             [conditions addObject:[@{@"parent":@(active),@"taken":@(known&&truth),@"blocked":@(!known),@"else":@NO} mutableCopy]];active=active&&known&&truth;continue;
         }
         if([directive isEqual:@"else"]){
-            if(!conditions.count||[conditions.lastObject[@"else"] boolValue]){self.failure=MakeError(@"Makefile else 缺少条件或重复出现");break;}
+            if(!conditions.count||[conditions.lastObject[@"else"] boolValue]){self.failure=MakeError(@"Makefile else عدم وجود ظروف أو تكرار");break;}
             NSMutableDictionary *frame=conditions.lastObject;BOOL available=![frame[@"taken"] boolValue]&&![frame[@"blocked"] boolValue];
             if(words.count==1){frame[@"else"]=@YES;active=[frame[@"parent"] boolValue]&&available;frame[@"taken"]=@YES;}
             else{
                 NSString *next=Trim([s substringFromIndex:4]);NSString *kind=TMCMakeWords(next).firstObject;
-                if(![@[@"ifeq",@"ifneq",@"ifdef",@"ifndef"] containsObject:kind]){self.failure=MakeError(@"尚未支持此 Makefile else 条件写法");break;}
+                if(![@[@"ifeq",@"ifneq",@"ifdef",@"ifndef"] containsObject:kind]){self.failure=MakeError(@"ولم يُدعم ذلك. Makefile else الشروط");break;}
                 NSDictionary *v=available?[self condition:next]:@{@"known":@YES,@"truth":@NO};
-                if(available&&![v[@"known"] boolValue]){frame[@"blocked"]=@YES;[self note:@"含未知条件的 Makefile 分支已跳过，请核对导入配置。"];
+                if(available&&![v[@"known"] boolValue]){frame[@"blocked"]=@YES;[self note:@"مع ظروف غير معروفة Makefile Skipped, check import formation。"];
                 }
                 BOOL selected=available&&[v[@"known"] boolValue]&&[v[@"truth"] boolValue];active=[frame[@"parent"] boolValue]&&selected;if(selected)frame[@"taken"]=@YES;
             }
             continue;
         }
-        if([directive isEqual:@"endif"]){if(!conditions.count){self.failure=MakeError(@"Makefile endif 缺少对应条件");break;}active=[conditions.lastObject[@"parent"] boolValue];[conditions removeLastObject];continue;}
+        if([directive isEqual:@"endif"]){if(!conditions.count){self.failure=MakeError(@"Makefile endif عدم وجود ظروف ملائمة");break;}active=[conditions.lastObject[@"parent"] boolValue];[conditions removeLastObject];continue;}
         if(!active)continue;
         if([@[@"include",@"-include",@"sinclude"] containsObject:directive]){
             NSString *body=Trim([s substringFromIndex:directive.length]);
             if([body containsString:@"$(THEOS)"]||[body containsString:@"${THEOS}"]||[body containsString:@"THEOS_MAKE_PATH"]){continue;}
-            NSString *expanded=[self expand:body depth:0];if(!expanded){[self note:@"有 include 路径待手动配置。"];continue;}
+            NSString *expanded=[self expand:body depth:0];if(!expanded){[self note:@"نعم include مسار التشكيل اليدوي。"];continue;}
             for(NSString *include in TMCMakeWords(expanded)){
-                NSString *relative=Relative(include);if(!relative){self.failure=MakeError(@"Makefile include 超出工程目录");break;}
+                NSString *relative=Relative(include);if(!relative){self.failure=MakeError(@"Makefile include ما بعد دليل المشروع");break;}
                 NSString *child=[self.root stringByAppendingPathComponent:relative];
                 if([NSFileManager.defaultManager fileExistsAtPath:child])[self read:child depth:depth+1];
-                else if([directive isEqual:@"include"]){self.failure=MakeError([@"缺少 Makefile include 文件：" stringByAppendingString:include]);break;}
+                else if([directive isEqual:@"include"]){self.failure=MakeError([@"مفقودة Makefile include ملف：" stringByAppendingString:include]);break;}
             }
             if(self.failure)break;continue;
         }
@@ -188,7 +188,7 @@ static NSArray *Arguments(NSString *s){
         else if([op isEqual:@":="])[self.simple addObject:key];else [self.simple removeObject:key];
         self.values[key]=value;
     }
-    if(conditions.count&&!self.failure)self.failure=MakeError(@"Makefile 条件缺少 endif");
+    if(conditions.count&&!self.failure)self.failure=MakeError(@"Makefile الظروف المفقودة endif");
     [self.stack removeObject:path];
 }
 @end

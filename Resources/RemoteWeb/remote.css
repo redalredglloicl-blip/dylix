@@ -57,3 +57,5 @@ body.editor-fullscreen{overflow:hidden}#module-info.editor-focus{position:fixed;
 .ai-context summary{cursor:pointer;font-weight:600;line-height:1.6}
 .ai-context-body{font-size:13px;line-height:1.65;color:var(--muted)}
 .ai-context-body p{margin:9px 0}
+
+#monaco-editor,.fallback-host,.xterm{direction:ltr;text-align:left}

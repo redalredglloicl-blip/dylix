@@ -4,7 +4,7 @@
   "rules": [
     {
       "id": "TF001",
-      "name": "weak/strong typeof 的 ObjC++ 拼写",
+      "name": "weak/strong typeof نعم ObjC++ Spelling",
       "diagnosticConditions": {
         "anyContains": [
           "expected unqualified-id",
@@ -17,7 +17,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "在诊断行确认 weak/strong 声明后使用 __typeof__，不做全局替换。",
+      "explanation": "تأكد عند خط التشخيص weak/strong الاستخدام بعد الإعلان __typeof__，لا يستعاض عن عبارة &quot; العالمية &quot;。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html"
       ],
@@ -34,7 +34,7 @@
     },
     {
       "id": "TF002",
-      "name": "NSInteger 到枚举的显式转换",
+      "name": "NSInteger التحويل المعقول إلى العد",
       "diagnosticConditions": {
         "anyContains": [
           "from incompatible type 'NSInteger'"
@@ -46,7 +46,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "仅适配已诊断的简单 property = [value integerValue]；枚举值合法性由工程负责。",
+      "explanation": "بسيطة بما فيه الكفاية لتناسب التشخيص. property = [value integerValue]；وصلاحية العد هي مسؤولية المشروع.。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html",
         "https://github.com/llvm/llvm-project/blob/llvmorg-14.0.0/clang/include/clang/Basic/DiagnosticSemaKinds.td"
@@ -64,7 +64,7 @@
     },
     {
       "id": "TF003",
-      "name": "Mach task 信息声明缺失",
+      "name": "Mach task بيانات مفقودة",
       "diagnosticConditions": {
         "anyContains": [
           "task_basic_info",
@@ -78,7 +78,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "确认源码实际引用 Mach task 类型，补充 SDK 的 mach/task_info.h。",
+      "explanation": "تأكيد.الشفرة المصدريةالمراجع الفعلية Mach task النوع، التكميلي SDK نعم mach/task_info.h。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html",
         "https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task_info.h"
@@ -96,7 +96,7 @@
     },
     {
       "id": "TF004",
-      "name": "Clang Fix-It 缺失分号",
+      "name": "Clang Fix-It مفقودة شبه كولون",
       "diagnosticConditions": {
         "anyContains": [
           "expected ';'"
@@ -108,7 +108,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "只接收编译器给出的单个分号插入范围；排除宏、冲突及过期快照。",
+      "explanation": "Only the individual semicolon given by the compilationr is accepted for insertion؛ باستثناء ماكرو، حالات النزاع والطلقات التي انتهت صلاحيتها。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html#cmdoption-fdiagnostics-parseable-fixits",
         "https://github.com/llvm/llvm-project/blob/llvmorg-14.0.0/clang/test/FixIt/fixit.c"
@@ -126,7 +126,7 @@
     },
     {
       "id": "TF005",
-      "name": "工程内唯一头文件搜索路径",
+      "name": "درب البحث لملفات رئيس فريدة في المشروع",
       "diagnosticConditions": {
         "anyContains": [
           "file not found"
@@ -138,7 +138,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "仅在工程内存在唯一匹配头文件、配置与构建快照一致时添加 includeDirectories。",
+      "explanation": "فقط رئيس المطابقة الوحيد موجود في المشروع، أضف عندما نؤمن ببناء النابار includeDirectories。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html",
         "https://theos.dev/docs/variables"
@@ -156,7 +156,7 @@
     },
     {
       "id": "TF006",
-      "name": "真实头文件依赖缺失",
+      "name": "الرأس الحقيقي يعتمد على الملفات المفقودة",
       "diagnosticConditions": {
         "anyContains": [
           "file not found"
@@ -168,7 +168,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "查明依赖来源并导入真实头文件或 SDK；不生成伪造声明。",
+      "explanation": "تحديد المصادر المعتمدة واستيراد رؤساء حقيقيين أو SDK；لا تصدر إفادة كاذبة。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html",
         "https://theos.dev/docs/variables"
@@ -181,12 +181,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF007",
-      "name": "同名头文件歧义",
+      "name": "والوثيقة ذات الاسم غامضة.",
       "diagnosticConditions": {
         "anyContains": [
           "file not found"
@@ -198,7 +198,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "检查工程内多个同名头文件的所属依赖，再在项目设置选择正确搜索路径。",
+      "explanation": "التحقق من موثوقية الملفات المتعددة لنفس الاسم في المشروع ثمإعدادات المشروعاختيار مسار البحث الصحيح。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html",
         "https://theos.dev/docs/variables"
@@ -211,12 +211,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF008",
-      "name": "Framework 搜索路径或链接缺失",
+      "name": "Framework طريق البحث أو الرابط المفقود",
       "diagnosticConditions": {
         "anyContains": [
           "framework not found",
@@ -229,7 +229,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "核对符号所属 Framework；已有依赖可在 Frameworks 中添加，缺失二进制需导入匹配设备架构的依赖。",
+      "explanation": "رمز الشيك Framework；منظمات أخرى Frameworks يُضيفُ الثنائيَ المفقودَ لاستيرادِ الاعتماد على هياكلِ الأجهزةِ المطابقةِ。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html",
         "https://theos.dev/docs/variables"
@@ -242,12 +242,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF009",
-      "name": "Library 缺失或搜索目录错误",
+      "name": "Library المفقودون أو الباحثون",
       "diagnosticConditions": {
         "anyContains": [
           "library not found",
@@ -261,7 +261,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "核对 -l 名称、真实库文件、架构和搜索目录，避免按符号猜测依赖。",
+      "explanation": "تحقق -l الاسم، أفلام المكتبة الحقيقية، هيكل ودليل البحث لتجنب التبعية الرمزية。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html",
         "https://theos.dev/docs/variables"
@@ -274,12 +274,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF010",
-      "name": "实现源文件遗漏",
+      "name": "المصدر",
       "diagnosticConditions": {
         "anyContains": [
           "Undefined symbols",
@@ -292,7 +292,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "检查符号实现是否位于 sources 外；确认目标归属后手工加入源文件列表。",
+      "explanation": "تحقق الرمزهلفي sources الخارجي؛ إضافة قائمة مصادر يدوية بعد تأكيد الإسناد المستهدف。",
       "sources": [
         "https://theos.dev/docs/variables"
       ],
@@ -304,16 +304,16 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF011",
-      "name": "Makefile 引用不存在的源文件",
+      "name": "Makefile المراجعغير موجودالمصدر File",
       "diagnosticConditions": {
         "anyContains": [
           "source file",
-          "源文件",
+          "المصدر File",
           "no such file or directory"
         ],
         "caseSensitive": false
@@ -323,7 +323,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "恢复真实源文件或修正清单路径，避免删除条目掩盖缺失实现。",
+      "explanation": "إعادة الملف الحقيقي للمصدر أو تعديل مسار القائمة لتجنب إزالة القيود لإخفاء القيود المفقودة。",
       "sources": [
         "https://theos.dev/docs/variables"
       ],
@@ -335,12 +335,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF012",
-      "name": "Objective-C 文件包含 C++ 语法",
+      "name": "Objective-C حاويات الملف C++ ترجمة:",
       "diagnosticConditions": {
         "anyContains": [
           "unknown type name 'namespace'",
@@ -361,7 +361,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "确认文件确实含 C++ 后使用 .mm/ObjC++；不要为通过编译统一转换所有文件。",
+      "explanation": "تأكد أن الملف يحتوي C++ الاستخدام .mm/ObjC++；لا تحول جميع الملفات من خلال تجميع موحد。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html",
         "https://theos.dev/docs/variables"
@@ -374,12 +374,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF013",
-      "name": "C 文件含 Objective-C 语法",
+      "name": "C المحتويات Objective-C ترجمة:",
       "diagnosticConditions": {
         "anyContains": [
           "expected identifier",
@@ -392,7 +392,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "检查 @interface/@implementation 所在文件是否需使用 .m/.mm；先核对目标语言。",
+      "explanation": "التفتيش @interface/@implementation وجدت الملفهلالمطلوبة .m/.mm；تحقق من اللغة المستهدفة أولا。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html"
       ],
@@ -404,12 +404,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF014",
-      "name": "C++ 标准不匹配",
+      "name": "C++ سوء فهم",
       "diagnosticConditions": {
         "anyContains": [
           "C++11",
@@ -425,7 +425,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "按依赖声明选择 cxxStandard，LLVM14 未覆盖的新标准特性需调整工具链。",
+      "explanation": "اختيار إعلان الإعالة cxxStandard，LLVM14 الحاجة إلى تعديل سلسلة الأدوات。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html",
         "https://theos.dev/docs/variables"
@@ -438,12 +438,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF015",
-      "name": "C 标准不匹配",
+      "name": "C سوء فهم",
       "diagnosticConditions": {
         "anyContains": [
           "C99",
@@ -458,7 +458,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "在配置中选 cStandard；核对代码及依赖要求。",
+      "explanation": "الاختيار في التجمع cStandard；متطلبات الشفرة والاعتماد。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html",
         "https://theos.dev/docs/variables"
@@ -471,12 +471,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF016",
-      "name": "ARC 下手动 retain/release",
+      "name": "ARC يدوياً retain/release",
       "diagnosticConditions": {
         "anyContains": [
           "ARC forbids explicit message send",
@@ -489,7 +489,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "确定源文件内存管理模式；移除调用可能影响生命周期，需开发者选择策略。",
+      "explanation": "نموذج إدارة الذاكرة المصدر؛ وقد يؤثر إلغاء المكالمة على دورة الحياة. يقوم المطور باختيار الاستراتيجية。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html",
         "https://theos.dev/docs/variables",
@@ -503,12 +503,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF017",
-      "name": "弱引用需要 ARC 或运行时支持",
+      "name": "ضعف الاحتياجات من الاستشهاد ARC أو الدعم غير المتفرغ",
       "diagnosticConditions": {
         "anyContains": [
           "cannot create __weak",
@@ -521,7 +521,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "检查 objcArc、部署目标和类弱引用支持，避免自动改 unsafe_unretained。",
+      "explanation": "التفتيش objcArc、نشر الدعم المرجعي المستهدف والضعيف لتفادي التغييرات التلقائية unsafe_unretained。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html",
         "https://releases.llvm.org/14.0.0/tools/clang/docs/AutomaticReferenceCounting.html"
@@ -534,12 +534,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF018",
-      "name": "bridge 所有权转换",
+      "name": "bridge تحويل ملكية",
       "diagnosticConditions": {
         "anyContains": [
           "requires a bridged cast",
@@ -552,7 +552,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "由调用方确认 CF/ObjC 所有权后选择 __bridge / __bridge_transfer / __bridge_retained。",
+      "explanation": "أكده (كالر) CF/ObjC اختيار ما بعد الملكية __bridge / __bridge_transfer / __bridge_retained。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html",
         "https://releases.llvm.org/14.0.0/tools/clang/docs/AutomaticReferenceCounting.html"
@@ -565,12 +565,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF019",
-      "name": "类型或 nullability 不兼容",
+      "name": "النوع أو nullability عدم التوافق",
       "diagnosticConditions": {
         "anyContains": [
           "incompatible pointer",
@@ -584,7 +584,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "核对真实接口、泛型和所有权；不批量插入强转隐藏接口错误。",
+      "explanation": "تحقق من الوصلات البينية الحقيقية، الحقوق العامة وحقوق الملكية؛ خطأ بدون دفعة تُدخل واجهة مُحكمة。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html"
       ],
@@ -596,12 +596,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF020",
-      "name": "静态初始化依赖运行时表达式",
+      "name": "التعبير غير المتفرغ عن الاستهلالية الثابتة",
       "diagnosticConditions": {
         "anyContains": [
           "initializer element is not a compile-time constant",
@@ -614,7 +614,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "需要按生命周期移到方法、dispatch_once 或初始化流程，属于业务逻辑判断。",
+      "explanation": "الحاجة إلى الانتقال إلى نهج دورة الحياة、dispatch_once أو عملية الاستهلال، التي هي حكم منطقي。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html"
       ],
@@ -626,12 +626,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF021",
-      "name": "Logos 预处理或 generator 依赖",
+      "name": "Logos ما قبل المعاملة أو generator الإعالة",
       "diagnosticConditions": {
         "anyRegex": [
           "Can't locate (?:Logos/|Logos\\.pm)",
@@ -645,7 +645,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "检查 Logos 语法、generator、substrate/libhooker 真实依赖和多文件符号归属。",
+      "explanation": "التفتيش Logos ترجمة:、generator、substrate/libhooker التبعية الحقيقية والرمز المتعدد الجوانب。",
       "sources": [
         "https://github.com/theos/logos/blob/master/README.md",
         "https://theos.dev/docs/variables"
@@ -658,12 +658,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF022",
-      "name": "Rootless 安装路径及 rpath",
+      "name": "Rootless Install Path and rpath",
       "diagnosticConditions": {
         "anyRegex": [
           "(?:not found|no such file|could not load|Library not loaded).*?(?:/var/jb|@rpath)",
@@ -676,7 +676,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "使用 packageSchemes=rootless；核对 /var/jb 与 @rpath，依赖也需 rootless 版本。",
+      "explanation": "الاستخدام packageSchemes=rootless；تحقق /var/jb مع @rpath，التبعية أيضاً rootless الإصدار。",
       "sources": [
         "https://theos.dev/docs/rootless"
       ],
@@ -688,12 +688,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF023",
-      "name": "Rootful 安装布局",
+      "name": "Rootful Install Layout",
       "diagnosticConditions": {
         "anyRegex": [
           "(?:not found|no such file|Library not loaded).*?/Library/MobileSubstrate",
@@ -706,7 +706,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "确认目标有根环境，选择 rootful；不从 CPU 类型推断越狱布局。",
+      "explanation": "تأكيد أن الهدف لديه بيئة rootful；أبداً CPU نوع سيناريو الهروب。",
       "sources": [
         "https://theos.dev/docs/variables",
         "https://theos.dev/docs/rootless"
@@ -719,12 +719,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF024",
-      "name": "RootHide 路径与依赖",
+      "name": "RootHide المسار والتبعية",
       "diagnosticConditions": {
         "anyRegex": [
           "(?:not found|no such file|could not load|Library not loaded).*?(?:RootHide|\\.jbroot)",
@@ -737,7 +737,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "核对目标 RootHide 运行环境、.jbroot 定位与依赖构建方式，包标签不等于 Mach-O CPU ABI。",
+      "explanation": "الأهداف المحددة RootHide بيئة التشغيل、.jbroot تحديد المواقع والاعتماد على أساليب البناء، لا مساوية لعلامات الطرد Mach-O CPU ABI。",
       "sources": [
         "https://github.com/roothide/theos",
         "https://theos.dev/docs/rootless"
@@ -750,12 +750,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF025",
-      "name": "Debian Depends 或 control 元数据",
+      "name": "Debian Depends أو control Metadata",
       "diagnosticConditions": {
         "anyRegex": [
           "(?:missing|invalid|malformed|empty).*?(?:Depends|control|Package|Architecture|Version)",
@@ -768,7 +768,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "核对真实运行依赖及包 ID；缺失依赖需安装或提供，不自动删除 Depends。",
+      "explanation": "التحقق من المعالين الفعليين والحزم ID；المفقودون الذين يعتمدون على التركيب أو التركيب، لا يحذفون تلقائيا Depends。",
       "sources": [
         "https://theos.dev/docs/packaging",
         "https://theos.dev/docs/rootless"
@@ -781,12 +781,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF026",
-      "name": "设备架构及部署版本不匹配",
+      "name": "هيكل المعدات ونشرها",
       "diagnosticConditions": {
         "anyRegex": [
           "built for .*?(?:but|which is not|incompatible)",
@@ -802,7 +802,7 @@
         "app": "TweakForge >= 0.5.5",
         "platform": "iOS >= 15"
       },
-      "explanation": "检查 Mach-O 架构、部署目标及依赖；当前 LLVM14 arm64e 输出受限，建议核对 arm64，DEB 架构标签单独处理。",
+      "explanation": "التفتيش Mach-O الهيكل، النشر المستهدف والاعتماد؛ الحالي LLVM14 arm64e المخرج مقيّد، يَقترحُ الشيكَ. arm64，DEB يتم التعامل مع العلامات الهيكلية بصورة منفصلة。",
       "sources": [
         "https://releases.llvm.org/14.0.0/tools/clang/docs/UsersManual.html",
         "https://theos.dev/docs/rootless"
@@ -815,12 +815,12 @@
       },
       "validation": {
         "status": "pending",
-        "evidence": "待本版回归，未验证建议不执行自动修改"
+        "evidence": "وللعودة إلى هذه الصيغة، لن تنفذ أي تغييرات تلقائية دون التصديق على التوصية."
       }
     },
     {
       "id": "TF027",
-      "name": "Objective-C 字符串缺少 @ 前缀",
+      "name": "Objective-C مفقودة @ Prefix",
       "diagnosticConditions": {
         "anyContains": [
           "string literal must be prefixed by '@'"
@@ -829,10 +829,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "使用 Clang 给出的精确插入位置补 @；仅限普通字符串字面量，不推断字符指针的业务用途。",
+      "explanation": "الاستخدام Clang يضاف الإضافة الدقيقة للوظيفة التكميلية @；تَحْملُ السلاسلَ العاديةَ فقط، بدون إستقراء فائدة a مؤشر شخصي。",
       "sources": [
         "https://github.com/llvm/llvm-project/blob/llvmorg-14.0.0/clang/test/FixIt/fixit-objc.m"
       ],
@@ -856,7 +856,7 @@
     },
     {
       "id": "TF028",
-      "name": "表达式末尾多余的右括号",
+      "name": "التسخين الصحيح في نهاية التعبير",
       "diagnosticConditions": {
         "anyContains": [
           "extraneous ')' before ';'",
@@ -866,10 +866,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "仅删除 Clang 精确标记的单个多余右括号，不自动配平整个文件。",
+      "explanation": "تحذف فقط Clang التسخين اليميني الزائد الذي يميز بدقة لا يُحدّد تلقائياً كامل الملف。",
       "sources": [
         "https://github.com/llvm/llvm-project/blob/llvmorg-14.0.0/clang/test/FixIt/fixit-objc.m"
       ],
@@ -893,7 +893,7 @@
     },
     {
       "id": "TF029",
-      "name": "C 类型引用缺少 struct/union/enum 标签",
+      "name": "C النوع المفقود struct/union/enum Label",
       "diagnosticConditions": {
         "anyContains": [
           "must use 'struct' tag to refer to type",
@@ -904,10 +904,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "仅采用 Clang 的 struct/union/enum 前缀插入建议；不创建 typedef 或改变类型。",
+      "explanation": "الاستخدام فقط Clang نعم struct/union/enum اقتراح إدخال؛ لا تخلق typedef أو نوع التغيير。",
       "sources": [
         "https://github.com/llvm/llvm-project/blob/llvmorg-14.0.0/clang/test/FixIt/fixit.c"
       ],
@@ -931,7 +931,7 @@
     },
     {
       "id": "TF030",
-      "name": "枚举成员之间缺少逗号",
+      "name": "لا يوجد أي اتصال بين العدادات",
       "diagnosticConditions": {
         "anyContains": [
           "missing ',' between enumerators"
@@ -940,10 +940,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "只采用 Clang 给出的单个逗号插入，不改动成员值或排序。",
+      "explanation": "الاستخدام فقط Clang تُدرج فاصلة واحدة دون تغيير القيمة أو التصنيف。",
       "sources": [
         "https://github.com/llvm/llvm-project/blob/llvmorg-14.0.0/clang/test/FixIt/fixit.c"
       ],
@@ -967,7 +967,7 @@
     },
     {
       "id": "TF031",
-      "name": "链接阶段重复符号",
+      "name": "Link Phase Repeat Symbols",
       "diagnosticConditions": {
         "anyContains": [
           "duplicate symbol:",
@@ -977,10 +977,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "查看链接器列出的两个定义；核对重复源文件、头文件中的实体定义，以及同时编译 Logos 原文件和生成文件。不要直接删除实现或允许重复定义。",
+      "explanation": "رؤية تعاريف من الرابط؛ التحقق من ملفات المصادر المزدوجة، تعريف الكيان في الملفات الرئيسية، والتجميع المتزامن Logos الملفات الأصلية والمولدة. لا تحذف مباشرة أو تسمح بازدواجية التعاريف。",
       "sources": [
         "https://github.com/llvm/llvm-project/blob/llvmorg-14.0.0/lld/MachO/SymbolTable.cpp"
       ],
@@ -1004,7 +1004,7 @@
     },
     {
       "id": "TF032",
-      "name": "编译阶段重复定义",
+      "name": "إعادة التعريف في مرحلة التجميع",
       "diagnosticConditions": {
         "anyContains": [
           "redefinition of",
@@ -1014,10 +1014,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "检查诊断中的原定义位置、重复导入及头文件保护。先确定重复声明的来源，不自动删除接口或定义。",
+      "explanation": "تحقق من الموقع الأصلي المحدد في التشخيص، Repeat import and header protection. أولاً تحديد مصدر البيان المكرر، لا تحذف تلقائياً الواجهة أو التعريف。",
       "sources": [
         "https://github.com/llvm/llvm-project/blob/llvmorg-14.0.0/clang/include/clang/Basic/DiagnosticSemaKinds.td"
       ],
@@ -1041,7 +1041,7 @@
     },
     {
       "id": "TF033",
-      "name": "仅有前向声明但需要完整类型",
+      "name": "فقط الإعلانات الأمامية ولكن من النوع الكامل",
       "diagnosticConditions": {
         "anyContains": [
           "is a forward declaration",
@@ -1051,10 +1051,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "@class 只声明名称；访问成员或属性需要真实接口。确认相应头文件已存在并正确导入，避免补造私有类声明。",
+      "explanation": "@class فقط أعلن الاسم؛ الوصول إلى الأعضاء أو الصفات يتطلب واجهة حقيقية. تأكد من ملف الرئيس المقابلموجود بالفعل&quot; الاستيراد بشكل صحيح لتجنب تكرار البيانات الخاصة。",
       "sources": [
         "https://github.com/llvm/llvm-project/blob/llvmorg-14.0.0/clang/include/clang/Basic/DiagnosticSemaKinds.td"
       ],
@@ -1078,7 +1078,7 @@
     },
     {
       "id": "TF034",
-      "name": "Block 内修改捕获变量",
+      "name": "Block تعديل خطي",
       "diagnosticConditions": {
         "anyContains": [
           "variable is not assignable (missing __block type specifier)"
@@ -1087,10 +1087,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "确认是否希望修改外层变量，再选择 __block 或调整数据流；__block 会改变捕获和生命周期语义，不自动插入。",
+      "explanation": "تأكيد.هلإذا كنت تريد تغيير المتغير الخارجي، اختيار __block أو تعديل تدفقات البيانات；__block يُغيّر مسارات الإمساك ودورة الحياة ولا يُدرج تلقائياً。",
       "sources": [
         "https://github.com/llvm/llvm-project/blob/llvmorg-14.0.0/clang/include/clang/Basic/DiagnosticSemaKinds.td"
       ],
@@ -1114,7 +1114,7 @@
     },
     {
       "id": "TF035",
-      "name": "声明的方法缺少实现",
+      "name": "عدم إدراك منهجية الإعلان",
       "diagnosticConditions": {
         "anyContains": [
           "method definition for"
@@ -1126,10 +1126,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "核对 @implementation、分类及对应源文件是否参与当前目标；不要生成空方法来消除诊断。",
+      "explanation": "تحقق @implementation、مصادر التصنيف والتصويبهلالمشاركة في الأهداف الحالية؛ لا تخلق طرق فارغة للقضاء على التشخيص。",
       "sources": [
         "https://github.com/llvm/llvm-project/blob/llvmorg-14.0.0/clang/include/clang/Basic/DiagnosticSemaKinds.td"
       ],
@@ -1153,7 +1153,7 @@
     },
     {
       "id": "TF036",
-      "name": "API 高于项目最低系统版本",
+      "name": "API أعلى من المشروعالحد الأدنى للنظامVersion",
       "diagnosticConditions": {
         "anyContains": [
           "is only available on iOS",
@@ -1163,10 +1163,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "检查实际部署版本和 SDK；可选择保留最低版本并增加 @available 检查，或确认支持范围后提高部署版本。不直接移除可用性检查。",
+      "explanation": "التحقق من النشر الفعلي SDK；الاحتفاظ على أساس اختياري بالحد الأدنى للصيغة وإضافة @available التحقق من نطاق الدعم أو تأكيده، من أجل تعزيز نسخة النشر. لا تزيل مباشرة التحقق من القابلية للاستخدام。",
       "sources": [
         "https://github.com/llvm/llvm-project/blob/llvmorg-14.0.0/clang/include/clang/Basic/DiagnosticSemaKinds.td"
       ],
@@ -1190,7 +1190,7 @@
     },
     {
       "id": "TF037",
-      "name": "头文件路径大小写不一致",
+      "name": "قضية المسار الرئيسي غير متسقة",
       "diagnosticConditions": {
         "anyContains": [
           "non-portable path to file"
@@ -1199,10 +1199,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "按磁盘中的真实大小写修正 include/import；同时检查跨大小写敏感文件系统时的同名冲突。",
+      "explanation": "تصلح في حالة حقيقية على قرص include/import；التحقق من نظام الملفات الحساس ضد نفس الاسم。",
       "sources": [
         "https://github.com/llvm/llvm-project/blob/llvmorg-14.0.0/clang/include/clang/Basic/DiagnosticLexKinds.td"
       ],
@@ -1226,7 +1226,7 @@
     },
     {
       "id": "TF038",
-      "name": "头文件保护宏不一致",
+      "name": "حماية الملفات الرئيسية غير متسقة",
       "diagnosticConditions": {
         "anyContains": [
           "is used as a header guard here, followed by #define of a different macro"
@@ -1235,10 +1235,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "比对 #ifndef 与对应 #define；确认宏用途后统一名称，避免盲目添加重复保护或改变条件编译。",
+      "explanation": "Match #ifndef المراسلات #define；يوحّد الاسم عندما يُؤكّد المكرو، ويتجنب الإضافة العمياء للحماية المزدوجة أو تغيير الظروف。",
       "sources": [
         "https://github.com/llvm/llvm-project/blob/llvmorg-14.0.0/clang/include/clang/Basic/DiagnosticLexKinds.td"
       ],
@@ -1262,7 +1262,7 @@
     },
     {
       "id": "TF039",
-      "name": "条件编译指令未闭合",
+      "name": "قيادة التجميع المشروط ليست مغلقة",
       "diagnosticConditions": {
         "anyContains": [
           "unterminated conditional directive"
@@ -1271,10 +1271,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "从诊断指向的 #if/#ifdef/#ifndef 检查嵌套与 #endif；恢复正确条件分支，不简单在文件末尾补齐。",
+      "explanation": "استعد فرع الشرط الصحيح من التشخيص، ولا تكمله ببساطة في نهاية المستند.",
       "sources": [
         "https://github.com/llvm/llvm-project/blob/llvmorg-14.0.0/clang/include/clang/Basic/DiagnosticLexKinds.td"
       ],
@@ -1298,7 +1298,7 @@
     },
     {
       "id": "TF040",
-      "name": "Logos 块缺少 %end",
+      "name": "Logos قفل مفقود %end",
       "diagnosticConditions": {
         "anyContains": [
           "missing %end ("
@@ -1307,10 +1307,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "根据 Logos 标记的打开位置核对 %hook/%group/%subclass 的嵌套；先确定闭合位置，不自动在文件末尾追加。",
+      "explanation": "استنادا إلى Logos Tag Open Location check %hook/%group/%subclass التجميد؛ أولاً تحديد أين يغلق، لا تضيف تلقائياً في نهاية الملف。",
       "sources": [
         "https://github.com/theos/logos/blob/777925d1add4ee3485a2432a6f6d5e3ded59de7b/bin/logos.pl"
       ],
@@ -1334,7 +1334,7 @@
     },
     {
       "id": "TF041",
-      "name": "Logos 指令位于错误作用域",
+      "name": "Logos القيادة في الميدان الخطأ",
       "diagnosticConditions": {
         "anyContains": [
           "%orig found outside of",
@@ -1347,10 +1347,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "按 Logos 报告检查当前方法及 %hook/%subclass 作用域，尤其是前面的花括号和 %end；不移动 hook 代码。",
+      "explanation": "الصحافة Logos ويتناول التقرير المنهجية الحالية %hook/%subclass مجالات العمل، ولا سيما التسخين والأبوة %end；لا تتحرك hook المدونة。",
       "sources": [
         "https://github.com/theos/logos/blob/777925d1add4ee3485a2432a6f6d5e3ded59de7b/bin/logos.pl"
       ],
@@ -1374,7 +1374,7 @@
     },
     {
       "id": "TF042",
-      "name": "Logos hook group 尚未初始化",
+      "name": "Logos hook group غير مبدئي",
       "diagnosticConditions": {
         "anyContains": [
           "non-initialized hook group"
@@ -1383,10 +1383,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "检查 %group 是否应在 %ctor 中以 %init(GroupName) 初始化，并核对条件分支；初始化时机由项目决定。",
+      "explanation": "التفتيش %group هليجب أن %ctor من قبل %init(GroupName) بدء العمل بالشروط الفرعية والتحقق منها؛ يحدد المشروع توقيت الاستهلالية。",
       "sources": [
         "https://github.com/theos/logos/blob/777925d1add4ee3485a2432a6f6d5e3ded59de7b/bin/logos.pl"
       ],
@@ -1410,7 +1410,7 @@
     },
     {
       "id": "TF043",
-      "name": "Logos group 被重复初始化",
+      "name": "Logos group ازدواج الاستهلال",
       "diagnosticConditions": {
         "anyContains": [
           "re-%init of %group"
@@ -1419,10 +1419,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "查看首次初始化位置，排查自动构造器和显式 %ctor 的重复路径；不要直接删除任一 %init。",
+      "explanation": "الشاشة الأولية، الشاشة للمبنيين الآليين والرسوم البيانية %ctor مسار مكرر؛ لا تحذف أي منها مباشرة %init。",
       "sources": [
         "https://github.com/theos/logos/blob/777925d1add4ee3485a2432a6f6d5e3ded59de7b/bin/logos.pl"
       ],
@@ -1446,7 +1446,7 @@
     },
     {
       "id": "TF044",
-      "name": "Logos 多分组需要显式构造器",
+      "name": "Logos تحتاج مجموعات متعددة إلى بناء مرئي",
       "diagnosticConditions": {
         "anyContains": [
           "Cannot generate an autoconstructor with multiple %groups"
@@ -1455,10 +1455,10 @@
       },
       "applicableVersions": {
         "compiler": "LLVM/Clang 14.x",
-        "app": "TweakForge（包含 upstream-1 规则目录的版本）",
+        "app": "TweakForge（المنظمة upstream-1 إصدار دليل القواعد）",
         "platform": "iOS >= 15"
       },
-      "explanation": "根据每个 group 的启用条件设计显式 %ctor 和 %init；不默认同时启用全部 hook group。",
+      "explanation": "وفقاً لكل واحد group يمكن تصميمه بشكل واضح %ctor و %init；تمكين الجميع بدون عجز hook group。",
       "sources": [
         "https://github.com/theos/logos/blob/777925d1add4ee3485a2432a6f6d5e3ded59de7b/bin/logos.pl"
       ],

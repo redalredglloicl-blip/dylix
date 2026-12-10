@@ -9,7 +9,7 @@ static inline NSDictionary *TMCDocumentJSON(NSString *path){if(!TMCRegularDocume
 static inline NSString *TMCDocumentSafeName(NSString *name){
  if(![name isKindOfClass:NSString.class])name=@"";NSMutableString *out=[NSMutableString new];
  [name enumerateSubstringsInRange:NSMakeRange(0,name.length) options:NSStringEnumerationByComposedCharacterSequences usingBlock:^(NSString *s,NSRange a,NSRange b,BOOL *stop){if([out lengthOfBytesUsingEncoding:NSUTF8StringEncoding]+[s lengthOfBytesUsingEncoding:NSUTF8StringEncoding]>100){*stop=YES;return;}if([s rangeOfCharacterFromSet:NSCharacterSet.controlCharacterSet].location==NSNotFound&&![s containsString:@"/"]&&![s containsString:@"\\"]&&![s containsString:@":"])[out appendString:s];}];
- NSString *clean=[out stringByTrimmingCharactersInSet:[NSCharacterSet characterSetWithCharactersInString:@" .\n\t"]];return clean.length?clean:@"未命名文件";
+ NSString *clean=[out stringByTrimmingCharactersInSet:[NSCharacterSet characterSetWithCharactersInString:@" .\n\t"]];return clean.length?clean:@"ملف مجهول";
 }
 static inline BOOL TMCDocumentHide(NSString *path){if(!TMCRegularDocument(path,YES)&&!TMCRegularDocument(path,NO))return NO;return [[NSURL fileURLWithPath:path] setResourceValue:@YES forKey:NSURLIsHiddenKey error:nil];}
 static inline BOOL TMCDocumentWorkspace(NSString *name){
@@ -27,32 +27,32 @@ static inline NSString *TMCDocumentProjectName(NSString *root){
  if(!TMCRegularDocument(root,YES))return nil;NSString *name=TMCDocumentJSON([root stringByAppendingPathComponent:@"MobileCompiler.json"])[@"name"];
  if([name isKindOfClass:NSString.class]&&name.length)return name;
  NSString *control=[root stringByAppendingPathComponent:@"control"];NSDictionary *a=[NSFileManager.defaultManager attributesOfItemAtPath:control error:nil];if(TMCRegularDocument(control,NO)&&[a[NSFileSize] unsignedLongLongValue]<65536)for(NSString *line in [[NSString stringWithContentsOfFile:control encoding:NSUTF8StringEncoding error:nil] componentsSeparatedByString:@"\n"])if([line hasPrefix:@"Name:"])return [[line substringFromIndex:5] stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
- return [root.lastPathComponent hasPrefix:@"Imported-"]?@"历史导入项目":root.lastPathComponent;
+ return [root.lastPathComponent hasPrefix:@"Imported-"]?@"التاريخاستيراد مشروع":root.lastPathComponent;
 }
 static inline NSString *TMCDocumentInputName(NSString *docs,NSString *identifier){
  NSDictionary *meta=TMCDocumentJSON([[[docs stringByAppendingPathComponent:@"AIClassDumpInputs"] stringByAppendingPathComponent:identifier] stringByAppendingPathComponent:@"metadata.json"]);
  NSString *name=meta[@"name"];if([name isKindOfClass:NSString.class]&&name.length)return name;
  meta=TMCDocumentJSON([[docs stringByAppendingPathComponent:[@"ClassDump-" stringByAppendingString:identifier]] stringByAppendingPathComponent:@".tweakforge-display-name.json"]);name=meta[@"name"];if([name isKindOfClass:NSString.class]&&name.length)return name;
  NSString *support=NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory,NSUserDomainMask,YES).firstObject;
- meta=TMCDocumentJSON([[[support stringByAppendingPathComponent:@"TweakForgeAI/Binaries"] stringByAppendingPathComponent:identifier] stringByAppendingPathComponent:@"metadata.json"]);name=meta[@"name"];return [name isKindOfClass:NSString.class]&&name.length?name:@"应用";
+ meta=TMCDocumentJSON([[[support stringByAppendingPathComponent:@"TweakForgeAI/Binaries"] stringByAppendingPathComponent:identifier] stringByAppendingPathComponent:@"metadata.json"]);name=meta[@"name"];return [name isKindOfClass:NSString.class]&&name.length?name:@"التطبيق";
 }
 static inline NSString *TMCDocumentDisplayName(NSString *path){
  NSString *raw=path.lastPathComponent;NSDictionary *meta=TMCDocumentJSON([path stringByAppendingPathComponent:@"receipt.json"]);NSString *name=meta[@"name"];if([name isKindOfClass:NSString.class]&&name.length)return name;
  meta=TMCDocumentJSON([path stringByAppendingPathComponent:@"metadata.json"]);name=meta[@"name"];if([name isKindOfClass:NSString.class]&&name.length)return name;
- if([raw hasPrefix:@"Build-"]&&TMCDocumentUUID([raw substringFromIndex:6])){meta=TMCDocumentJSON([path stringByAppendingPathComponent:@".studio-cache-owner.json"]);name=TMCDocumentProjectName(meta[@"project"]);return [NSString stringWithFormat:@"%@ · 构建 · %@",name?:@"项目",TMCDocumentStamp(path)];}
- if([raw hasPrefix:@"Snapshot-"]&&TMCDocumentUUID([raw substringFromIndex:9]))return [NSString stringWithFormat:@"%@ · 源码快照 · %@",TMCDocumentProjectName(path)?:@"项目",TMCDocumentStamp(path)];
- if([raw hasPrefix:@"Imported-"]&&TMCDocumentUUID([raw substringFromIndex:9]))return [NSString stringWithFormat:@"%@ · %@",TMCDocumentProjectName(path)?:@"历史导入项目",TMCDocumentStamp(path)];
- if([raw hasPrefix:@"ClassDump-"]&&raw.length>=46){NSString *identifier=[raw substringWithRange:NSMakeRange(10,36)];if(TMCDocumentUUID(identifier))return [NSString stringWithFormat:@"%@ · 头文件 · %@",TMCDocumentInputName(path.stringByDeletingLastPathComponent,identifier),TMCDocumentStamp(path)];}
- if(TMCDocumentUUID(raw.stringByDeletingPathExtension)&&[path.stringByDeletingLastPathComponent.lastPathComponent isEqual:@"ClassDumpExports"])return [NSString stringWithFormat:@"%@ · 头文件.zip",TMCDocumentInputName(path.stringByDeletingLastPathComponent.stringByDeletingLastPathComponent,raw.stringByDeletingPathExtension)];
+ if([raw hasPrefix:@"Build-"]&&TMCDocumentUUID([raw substringFromIndex:6])){meta=TMCDocumentJSON([path stringByAppendingPathComponent:@".studio-cache-owner.json"]);name=TMCDocumentProjectName(meta[@"project"]);return [NSString stringWithFormat:@"%@. Build %@",name?:@"المشاريع",TMCDocumentStamp(path)];}
+ if([raw hasPrefix:@"Snapshot-"]&&TMCDocumentUUID([raw substringFromIndex:9]))return [NSString stringWithFormat:@"%@ · الشفرة المصدريةطلق ناري%@",TMCDocumentProjectName(path)?:@"المشاريع",TMCDocumentStamp(path)];
+ if([raw hasPrefix:@"Imported-"]&&TMCDocumentUUID([raw substringFromIndex:9]))return [NSString stringWithFormat:@"%@ · %@",TMCDocumentProjectName(path)?:@"التاريخاستيراد مشروع",TMCDocumentStamp(path)];
+ if([raw hasPrefix:@"ClassDump-"]&&raw.length>=46){NSString *identifier=[raw substringWithRange:NSMakeRange(10,36)];if(TMCDocumentUUID(identifier))return [NSString stringWithFormat:@"%@. Header file %@",TMCDocumentInputName(path.stringByDeletingLastPathComponent,identifier),TMCDocumentStamp(path)];}
+ if(TMCDocumentUUID(raw.stringByDeletingPathExtension)&&[path.stringByDeletingLastPathComponent.lastPathComponent isEqual:@"ClassDumpExports"])return [NSString stringWithFormat:@"%@ ملف عن الرأس",TMCDocumentInputName(path.stringByDeletingLastPathComponent.stringByDeletingLastPathComponent,raw.stringByDeletingPathExtension)];
  return raw;
 }
 static inline NSDictionary *TMCDocumentPresentIncoming(NSString *docs,NSDictionary *record,NSError **error){
  @synchronized(NSFileManager.class){
  NSString *identifier=record[@"id"],*file=record[@"path"],*name=record[@"name"];if(!TMCDocumentUUID(identifier)||![file isKindOfClass:NSString.class]||![name isKindOfClass:NSString.class]||![name isEqual:name.lastPathComponent]||![file.lastPathComponent isEqual:name])return nil;
  NSFileManager *fm=NSFileManager.defaultManager;NSString *old=[[[docs stringByAppendingPathComponent:@"Incoming"] stringByAppendingPathComponent:identifier] stringByStandardizingPath];
- if(![fm fileExistsAtPath:old]){NSString *existing=[docs stringByAppendingPathComponent:@"接收文件"];if(TMCRegularDocument(existing,YES))for(NSString *entry in [fm contentsOfDirectoryAtPath:existing error:nil]){NSString *directory=[existing stringByAppendingPathComponent:entry];if(!TMCRegularDocument(directory,YES))continue;NSDictionary *saved=TMCDocumentJSON([directory stringByAppendingPathComponent:@"receipt.json"]);if([saved[@"id"] isEqual:identifier]&&[saved[@"name"] isEqual:name]&&[saved[@"path"] isEqual:[directory stringByAppendingPathComponent:name]]&&TMCRegularDocument(saved[@"path"],NO))return saved;}return nil;}
+ if(![fm fileExistsAtPath:old]){NSString *existing=[docs stringByAppendingPathComponent:@"الملف الاستلامي"];if(TMCRegularDocument(existing,YES))for(NSString *entry in [fm contentsOfDirectoryAtPath:existing error:nil]){NSString *directory=[existing stringByAppendingPathComponent:entry];if(!TMCRegularDocument(directory,YES))continue;NSDictionary *saved=TMCDocumentJSON([directory stringByAppendingPathComponent:@"receipt.json"]);if([saved[@"id"] isEqual:identifier]&&[saved[@"name"] isEqual:name]&&[saved[@"path"] isEqual:[directory stringByAppendingPathComponent:name]]&&TMCRegularDocument(saved[@"path"],NO))return saved;}return nil;}
  if(![file.stringByDeletingLastPathComponent isEqual:old]||!TMCRegularDocument(old,YES)||!TMCRegularDocument(file,NO)||![old.stringByResolvingSymlinksInPath isEqual:[docs.stringByResolvingSymlinksInPath stringByAppendingPathComponent:[@"Incoming" stringByAppendingPathComponent:identifier]]])return nil;
- NSString *parent=[docs stringByAppendingPathComponent:@"接收文件"];if(!TMCDocumentUserDirectory(parent,error))return nil;
+ NSString *parent=[docs stringByAppendingPathComponent:@"الملف الاستلامي"];if(!TMCDocumentUserDirectory(parent,error))return nil;
  NSString *folder=[NSString stringWithFormat:@"%@ · %@ · %@",TMCDocumentSafeName(name),TMCDocumentStamp(old),[identifier substringToIndex:8]],*dest=[parent stringByAppendingPathComponent:folder];if([fm fileExistsAtPath:dest])return nil;
  if(![fm moveItemAtPath:old toPath:dest error:error])return nil;
  NSMutableDictionary *updated=[record mutableCopy];updated[@"path"]=[dest stringByAppendingPathComponent:name];NSData *data=[NSJSONSerialization dataWithJSONObject:updated options:NSJSONWritingPrettyPrinted error:error];
@@ -73,12 +73,12 @@ static inline BOOL TMCDocumentPublishBuild(NSString *docs,NSString *build,NSErro
  // Failed builds remain inspectable in the App; don't create empty public folders.
  if(!files.count)return YES;
  NSDictionary *owner=TMCDocumentJSON([build stringByAppendingPathComponent:@".studio-cache-owner.json"]);NSString *name=TMCDocumentProjectName(owner[@"project"]);if(!name.length)name=[files.firstObject stringByDeletingPathExtension];
- NSString *parent=[docs stringByAppendingPathComponent:@"构建产物"];if(!TMCDocumentUserDirectory(parent,error))return NO;
+ NSString *parent=[docs stringByAppendingPathComponent:@"منتجات البناء"];if(!TMCDocumentUserDirectory(parent,error))return NO;
  NSString *saved=TMCDocumentJSON([build stringByAppendingPathComponent:@".dylix-published-name.json"])[@"name"];if(![saved isKindOfClass:NSString.class]||![saved isEqual:saved.lastPathComponent]||[saved hasPrefix:@"."])saved=nil;
  NSString *visible=saved?:[NSString stringWithFormat:@"%@ · %@ · %@",TMCDocumentSafeName(name),TMCDocumentStamp(build),[[id substringFromIndex:6] substringToIndex:8]],*dest=[parent stringByAppendingPathComponent:visible];
  if(saved&&![fm fileExistsAtPath:dest])return YES; // A user-removed export must not grow back on every launch.
  if(!TMCDocumentUserDirectory(dest,error))return NO;
- for(NSString *file in [files arrayByAddingObjectsFromArray:@[@"build.log",@"report.json"]]){NSString *source=[build stringByAppendingPathComponent:file],*target=[dest stringByAppendingPathComponent:[@{@"build.log":@"构建日志.txt",@"report.json":@"构建报告.json"} objectForKey:file]?:file];if(!TMCRegularDocument(source,NO))continue;if([fm fileExistsAtPath:target]){if(!TMCRegularDocument(target,NO))return NO;continue;}if(!TMCDocumentCopyOnce(source,target,error))return NO;}
+ for(NSString *file in [files arrayByAddingObjectsFromArray:@[@"build.log",@"report.json"]]){NSString *source=[build stringByAppendingPathComponent:file],*target=[dest stringByAppendingPathComponent:[@{@"build.log":@"بناء لوغ",@"report.json":@"Build Report.json"} objectForKey:file]?:file];if(!TMCRegularDocument(source,NO))continue;if([fm fileExistsAtPath:target]){if(!TMCRegularDocument(target,NO))return NO;continue;}if(!TMCDocumentCopyOnce(source,target,error))return NO;}
  [[NSJSONSerialization dataWithJSONObject:@{@"name":visible} options:0 error:nil] writeToFile:[build stringByAppendingPathComponent:@".dylix-published-name.json"] atomically:YES];return YES;
  }
 }
@@ -86,9 +86,9 @@ static inline BOOL TMCDocumentPublishHeaders(NSString *docs,NSString *identifier
  @synchronized(NSFileManager.class){
  if(!TMCDocumentUUID(identifier)||!TMCRegularDocument(zip,NO)||![zip.stringByDeletingLastPathComponent isEqual:[docs stringByAppendingPathComponent:@"ClassDumpExports"]])return NO;
  TMCDocumentHide(zip.stringByDeletingLastPathComponent);TMCDocumentHide([docs stringByAppendingPathComponent:[@"ClassDump-" stringByAppendingString:identifier]]);
- NSString *parent=[docs stringByAppendingPathComponent:@"头文件导出"];if(!TMCDocumentUserDirectory(parent,error))return NO;
+ NSString *parent=[docs stringByAppendingPathComponent:@"المصدر الرئيسي"];if(!TMCDocumentUserDirectory(parent,error))return NO;
  NSString *marker=[zip stringByAppendingString:@".published.json"],*saved=TMCDocumentJSON(marker)[@"name"];if(![saved isKindOfClass:NSString.class]||![saved isEqual:saved.lastPathComponent]||![saved.pathExtension isEqual:@"zip"]||[saved hasPrefix:@"."])saved=nil;
- NSString *file=saved?:[[NSString stringWithFormat:@"%@ · 头文件 · %@ · %@",TMCDocumentSafeName(name.stringByDeletingPathExtension),TMCDocumentStamp(zip),[identifier substringToIndex:8]] stringByAppendingPathExtension:@"zip"],*target=[parent stringByAppendingPathComponent:file];
+ NSString *file=saved?:[[NSString stringWithFormat:@"%@. Header file %@ %@",TMCDocumentSafeName(name.stringByDeletingPathExtension),TMCDocumentStamp(zip),[identifier substringToIndex:8]] stringByAppendingPathExtension:@"zip"],*target=[parent stringByAppendingPathComponent:file];
  if(saved&&![NSFileManager.defaultManager fileExistsAtPath:target])return YES;
  BOOL ok=TMCDocumentCopyOnce(zip,target,error);if(ok)[[NSJSONSerialization dataWithJSONObject:@{@"name":file} options:0 error:nil] writeToFile:marker atomically:YES];return ok;
  }
@@ -99,6 +99,6 @@ static inline void TMCPrepareDocumentPresentation(NSString *docs){
  }
  NSString *incoming=[docs stringByAppendingPathComponent:@"Incoming"];if(TMCRegularDocument(incoming,YES)&&[incoming.stringByResolvingSymlinksInPath isEqual:[docs.stringByResolvingSymlinksInPath stringByAppendingPathComponent:@"Incoming"]])for(NSString *id in [fm contentsOfDirectoryAtPath:incoming error:nil])if(TMCDocumentUUID(id)){NSDictionary *record=TMCDocumentJSON([[incoming stringByAppendingPathComponent:id] stringByAppendingPathComponent:@"receipt.json"]);if([record[@"id"] isEqual:id])TMCDocumentPresentIncoming(docs,record,nil);}
  NSString *exports=[docs stringByAppendingPathComponent:@"ClassDumpExports"];if(TMCRegularDocument(exports,YES))for(NSString *file in [fm contentsOfDirectoryAtPath:exports error:nil])if([file.pathExtension isEqual:@"zip"]&&TMCDocumentUUID(file.stringByDeletingPathExtension))TMCDocumentPublishHeaders(docs,file.stringByDeletingPathExtension,TMCDocumentInputName(docs,file.stringByDeletingPathExtension),[exports stringByAppendingPathComponent:file],nil);
- NSString *readme=[docs stringByAppendingPathComponent:@"文件分类说明.txt"];
- if(![fm fileExistsAtPath:readme])[@"Dylix 文件分类\n\nProjects：项目源码。\n接收文件：收到的原文件，按原文件名、时间归档。\n构建产物：按项目、时间整理的 deb、dylib 和构建记录。\n头文件导出：按原应用名称整理的头文件 ZIP。\n\n内部编号不是乱码。构建快照、分析副本及历史导入工作目录已从普通浏览隐藏，原始路径和会话引用保持不变；可在 Dylix 的项目、会话文件及设置 → 存储空间中访问或清理。历史导入源码仍由项目列表管理。这里的产物是独立导出副本，不会因自动构建缓存清理而丢失。\n" writeToFile:readme atomically:YES encoding:NSUTF8StringEncoding error:nil];
+ NSString *readme=[docs stringByAppendingPathComponent:@"Note to file classification. txt"];
+ if(![fm fileExistsAtPath:readme])[@"Dylix File Classification \n المشاريع: البند الشفرة المصدرية. \n: الوثائق الأصلية الواردة باسم الوثيقة الأصلية، المحفوظات الزمنية. \n Builder: البند، deb، dylib and build records. تصدير من طراز \n: ملف رئيسي بالاسم الأصلي للطلب. \n \n الأرقام الداخلية ليست عشوائية. Build Snapshot، يُخفي تحليل النسخة ودليل العمل الخاص باستيراد التاريخ عن المسار العادي، ولا تزال المراجع الأصلية للدورة دون تغيير؛ بنود مع Dylix، ملف الجلسة والأماكن التي يمكن فيها الوصول إلى مساحة التخزين أو التنظيف. لا تزال قائمة الأصناف التي تديرها شركة الشفرة المصدرية. المنتج هنا هو نسخة تصديرية مستقلة لن تضيع من خلال البناء الآلي لتطهير المخبأ.. \n" writeToFile:readme atomically:YES encoding:NSUTF8StringEncoding error:nil];
 }
